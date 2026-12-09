@@ -1,6 +1,7 @@
 using ClinicaVitali.Autenticacion;
 using ClinicaVitali.Data;
 using ClinicaVitali.Servicios;
+using ClinicaVitali.Modelo;
 
 var builder = WebApplication.CreateBuilder(args);
 
