@@ -1,0 +1,278 @@
+{
+  "info": {
+    "_postman_id": "8f10c4c0-47ce-4e3d-9d8e-43b942a12206",
+    "name": "API Clínica Médica Vitali",
+    "description": "Pruebas para pacientes, médicos y citas médicas. Usa autenticación Basic configurada mediante variables.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{usuario}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{contrasena}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://localhost:7240"
+    },
+    {
+      "key": "usuario",
+      "value": "vitali"
+    },
+    {
+      "key": "contrasena",
+      "value": "Vitali2026!"
+    },
+    {
+      "key": "pacienteId",
+      "value": "1"
+    },
+    {
+      "key": "medicoId",
+      "value": "1"
+    },
+    {
+      "key": "citaId",
+      "value": "1"
+    },
+    {
+      "key": "cedulaPaciente",
+      "value": "1122334455"
+    }
+  ],
+  "item": [
+    {
+      "name": "Pacientes",
+      "item": [
+        {
+          "name": "Crear paciente - POST",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Paciente creado', function () { pm.response.to.have.status(201); });",
+                  "if (pm.response.code === 201) { const p = pm.response.json(); pm.collectionVariables.set('pacienteId', p.id); pm.collectionVariables.set('cedulaPaciente', p.cedula); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"María Fernanda López\",\n  \"cedula\": \"1122334455\",\n  \"fecha_nacimiento\": \"1995-04-12\",\n  \"genero\": \"Femenino\",\n  \"direccion\": \"Quesada, San Carlos\",\n  \"telefono\": \"8888-1111\",\n  \"correo\": \"maria.lopez@example.com\",\n  \"estado_clinico\": \"Estable\"\n}"
+            },
+            "url": "{{baseUrl}}/api/pacientes"
+          }
+        },
+        {
+          "name": "Consultar todos los pacientes - GET",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/pacientes"
+          }
+        },
+        {
+          "name": "Buscar paciente por ID - GET",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/pacientes/{{pacienteId}}"
+          }
+        },
+        {
+          "name": "Buscar paciente por cédula - GET",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/pacientes/cedula/{{cedulaPaciente}}"
+          }
+        },
+        {
+          "name": "Actualizar paciente parcial - PUT",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"telefono\": \"8888-2222\",\n  \"direccion\": \"Ciudad Quesada, San Carlos\"\n}"
+            },
+            "url": "{{baseUrl}}/api/pacientes/{{pacienteId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Médicos",
+      "item": [
+        {
+          "name": "Crear médico - POST",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Médico creado', function () { pm.response.to.have.status(201); });",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set('medicoId', pm.response.json().id); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Dr. Carlos Ramírez\",\n  \"cedula_profesional\": \"MED-2026-001\",\n  \"especialidad\": \"Medicina General\",\n  \"telefono\": \"2441-2233\",\n  \"correo\": \"carlos.ramirez@vitali.example\",\n  \"horario_consulta\": \"Lunes a viernes, 8:00 a.m. a 4:00 p.m.\",\n  \"estado\": \"Activo\"\n}"
+            },
+            "url": "{{baseUrl}}/api/medicos"
+          }
+        },
+        {
+          "name": "Consultar todos los médicos - GET",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/medicos"
+          }
+        },
+        {
+          "name": "Buscar médico por ID - GET",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/medicos/{{medicoId}}"
+          }
+        },
+        {
+          "name": "Actualizar médico parcial - PUT",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"horario_consulta\": \"Lunes a viernes, 9:00 a.m. a 5:00 p.m.\"\n}"
+            },
+            "url": "{{baseUrl}}/api/medicos/{{medicoId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Citas médicas",
+      "item": [
+        {
+          "name": "Crear cita - POST",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Cita creada', function () { pm.response.to.have.status(201); });",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set('citaId', pm.response.json().id); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_paciente\": {{pacienteId}},\n  \"id_medico\": {{medicoId}},\n  \"fecha\": \"2026-12-15\",\n  \"hora\": \"09:30:00\",\n  \"especialidad\": \"Medicina General\",\n  \"estado\": \"Pendiente\"\n}"
+            },
+            "url": "{{baseUrl}}/api/citas"
+          }
+        },
+        {
+          "name": "Consultar todas las citas - GET",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/citas"
+          }
+        },
+        {
+          "name": "Buscar cita por ID - GET",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/citas/{{citaId}}"
+          }
+        },
+        {
+          "name": "Consultar citas por paciente - GET",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/citas/paciente/{{pacienteId}}"
+          }
+        },
+        {
+          "name": "Actualizar cita parcial - PUT",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"Confirmada\"\n}"
+            },
+            "url": "{{baseUrl}}/api/citas/{{citaId}}"
+          }
+        },
+        {
+          "name": "Cancelar cita - DELETE",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/citas/{{citaId}}"
+          }
+        },
+        {
+          "name": "Inactivar médico - DELETE",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/medicos/{{medicoId}}"
+          }
+        }
+      ]
+    }
+  ]
+}
